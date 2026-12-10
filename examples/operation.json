@@ -1,0 +1,8 @@
+{
+  "command": "halt_experiment",
+  "payload": {
+    "experiment": "trial-fill",
+    "reason": "quote queue paused"
+  },
+  "expected_generation": 1
+}
