@@ -1,4 +1,4 @@
-from app import deltas, feedback, inventory, journal, observability, policies, release_checks, releases
+from app import deltas, feedback, inventory, journal, observability, policies, release_checks, releases, samples
 from app.access import Actor
 from app.db import Store
 from app.domain.contracts import COMMANDS, DEMOS, OTHER_POLICY, POLICY, PROFILE, RECORDS
@@ -75,6 +75,27 @@ class CatalogService:
         actor.require("feedback")
         with self.store.transaction(write=True) as db:
             return feedback.record(db, actor.name, payload)
+
+    def sample_sheet(self, actor, payload):
+        actor.require("preview")
+        with self.store.transaction(write=True) as db:
+            return samples.preview(db, object_value(payload))
+
+    def sign_sample_sheet(self, actor, payload, key):
+        actor.require("edit")
+        body = object_value(payload)
+        with self.store.transaction(write=True) as db:
+            return journal.once(db, actor.name, key, "sign_sample_sheet", body,
+                                lambda: samples.sign(db, actor.name, body))
+
+    def sample_sheets(self, actor, payload=None):
+        actor.require("workflow")
+        payload = object_value(payload or {})
+        with self.store.transaction() as db:
+            sheet_id = payload.get("sheet_id")
+            if sheet_id is None:
+                return {"sheets": samples.recent(db, payload.get("limit", 20))}
+            return samples.get(db, sheet_id)
 
     def edit(self, actor, action, body, key):
         actor.require("publish" if action in {"publish", "rollback"} else

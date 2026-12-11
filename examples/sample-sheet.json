@@ -1,0 +1,6 @@
+{
+  "households": ["buyer-0", "buyer-1", "buyer-2", "buyer-3", "buyer-4", "buyer-5", "buyer-6", "buyer-7", "buyer-8", "buyer-9", "buyer-10", "buyer-11", "buyer-12", "buyer-13", "buyer-14", "buyer-15", "buyer-16", "buyer-17", "buyer-18", "buyer-19", "buyer-20", "buyer-21", "buyer-22", "buyer-23", "buyer-24", "buyer-25", "buyer-26", "buyer-27", "buyer-28", "buyer-29", "buyer-30", "buyer-31", "buyer-32", "buyer-33", "buyer-34", "buyer-35", "buyer-36", "buyer-37", "buyer-38", "buyer-39", "buyer-40", "buyer-41", "buyer-42", "buyer-43", "buyer-44", "buyer-45", "buyer-46", "buyer-47", "buyer-48", "buyer-49", "buyer-50", "buyer-51", "buyer-52", "buyer-53", "buyer-54", "buyer-55", "buyer-56", "buyer-57", "buyer-58", "buyer-59", "buyer-60", "buyer-61", "buyer-62", "buyer-63", "buyer-64", "buyer-65", "buyer-66", "buyer-67", "buyer-68", "buyer-69", "buyer-70", "buyer-71", "buyer-72", "buyer-73", "buyer-74", "buyer-75", "buyer-76", "buyer-77", "buyer-78", "buyer-79", "buyer-80", "buyer-81", "buyer-82", "buyer-83", "buyer-84", "buyer-85", "buyer-86", "buyer-87", "buyer-88", "buyer-89", "buyer-90", "buyer-91", "buyer-92", "buyer-93", "buyer-94", "buyer-95"],
+  "request": {"board": "eb", "boxes": 100, "surface": "showroom"},
+  "focus_paper": "CT-50",
+  "today": "2026-12-11"
+}

@@ -117,6 +117,24 @@
         "tests/test_domain.py::CartonExposureTests.test_live_receipt_cuts_off_after_two_matched_samples_per_arm",
         "tests/test_domain.py::CartonExposureTests.test_guardrail_denominator_and_baseline_margin"
       ]
+    },
+    {
+      "name": "备样单与开裁建议",
+      "paths": [
+        "app/samples.py"
+      ],
+      "tests": [
+        "tests/test_samples.py::SampleSheetTests.test_each_household_gets_its_own_first_choice",
+        "tests/test_samples.py::SampleSheetTests.test_cut_advice_states_ship_day_and_waste",
+        "tests/test_samples.py::SampleSheetTests.test_explicit_new_price_recomputes_waste",
+        "tests/test_samples.py::SampleSheetTests.test_retry_signs_once_and_keeps_original_papers_after_reprice",
+        "tests/test_samples.py::SampleSheetTests.test_pending_sheet_can_be_signed_after_catalog_switch",
+        "tests/test_samples.py::SampleSheetTests.test_sheet_id_must_match_its_pinned_version",
+        "tests/test_samples.py::SampleSheetTests.test_concurrent_handover_signs_once",
+        "tests/test_samples.py::SampleSheetTests.test_preview_to_signed_is_under_250ms",
+        "tests/test_samples.py::SampleSheetTests.test_household_definition_is_validated_and_pinned",
+        "tests/test_entry_points.py::HttpTests.test_sample_sheet_preview_sign_and_read"
+      ]
     }
   ],
   "pitfalls": [
@@ -155,6 +173,18 @@
     {
       "risk": "游标翻页期间的新变化打乱当前批次复核",
       "test": "tests/test_deltas.py::DeltaTests.test_page_bounds_do_not_move_with_new_writes"
+    },
+    {
+      "risk": "整批买家被并到一个操作员身份，无法逐户领样",
+      "test": "tests/test_samples.py::SampleSheetTests.test_each_household_gets_its_own_first_choice"
+    },
+    {
+      "risk": "换价后签回丢单或改写已签的原定纸型",
+      "test": "tests/test_samples.py::SampleSheetTests.test_retry_signs_once_and_keeps_original_papers_after_reprice"
+    },
+    {
+      "risk": "并发交班重复签同一张备样单",
+      "test": "tests/test_samples.py::SampleSheetTests.test_concurrent_handover_signs_once"
     }
   ]
 }

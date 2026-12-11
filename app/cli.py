@@ -45,6 +45,8 @@ def command_handler(args, service, actor):
         return getattr(service, command)()
     if command == "releases":
         return service.info(actor)
+    if command == "sample-sheets":
+        return service.sample_sheets(actor, {"sheet_id": args.sheet, "limit": args.limit})
     if command == "deltas":
         return service.deltas(actor, args.after, args.ceiling, args.limit)
     if command == "audit":
@@ -58,6 +60,10 @@ def command_handler(args, service, actor):
         return service.preview(actor, body)
     if command == "feedback":
         return service.add_feedback(actor, body)
+    if command == "sample-sheet":
+        return service.sample_sheet(actor, body)
+    if command == "sign-sample-sheet":
+        return service.sign_sample_sheet(actor, body, args.key)
     return service.edit(actor, command, body, args.key)
 
 

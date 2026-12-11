@@ -1,4 +1,4 @@
-VERSION = 1
+VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -67,6 +67,20 @@ CREATE TABLE IF NOT EXISTS impressions (
     actor TEXT NOT NULL,
     generation INTEGER NOT NULL,
     ids TEXT NOT NULL,
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS sample_sheets (
+    sheet_id TEXT PRIMARY KEY,
+    generation INTEGER NOT NULL,
+    revision INTEGER NOT NULL,
+    snapshot TEXT NOT NULL,
+    request TEXT NOT NULL,
+    households TEXT NOT NULL,
+    lines TEXT NOT NULL,
+    tally TEXT NOT NULL,
+    advice TEXT NOT NULL,
+    signed_by TEXT,
+    signed_at TEXT,
     created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS responses (

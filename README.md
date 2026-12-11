@@ -18,6 +18,8 @@ python3 -m app --actor demo-viewer --role viewer search examples/dirty-query.jso
 python3 -m app operate examples/operation.json --key sample-operation
 python3 -m app --actor demo-viewer --role viewer search examples/after-query.json
 python3 -m app deltas --limit 4
+python3 -m app --actor demo-viewer --role viewer search examples/after-query.json
+python3 -m app --actor sample-desk --role editor sample-sheet examples/sample-sheet.json
 python3 -m unittest
 ```
 
@@ -47,7 +49,7 @@ docker compose up --build -d
 ```
 
 默认 Compose 端口为 19805，健康检查为 `/healthz`。本地可运行 `python3 -m app serve --seed`。
-可用接口见 [HTTP 字段](docs/http.md)，上线与回滚规则见 [变更发布](docs/releases.md)。
+可用接口见 [HTTP 字段](docs/http.md)，上线与回滚规则见 [变更发布](docs/releases.md)，备样单见 [备样单](docs/samples.md)。
 
 ## 目录结构
 
@@ -65,6 +67,7 @@ app/                  Python 应用入口、命令和 HTTP 服务
   search.py           请求读取固定代次并分发给领域引擎
   mutations.py        在同一事务内执行领域操作和重新发布
   feedback.py        曝光与反馈登记
+  samples.py         备样单：逐户首选、版本固定与开裁建议
   journal.py         幂等回执和审计事件
   domain/            本业务查询、写入规则与演示数据
     contracts.py    项目约定、演示数据和可用操作

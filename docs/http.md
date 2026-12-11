@@ -19,6 +19,9 @@
 | POST | /v1/operate | command、payload、expected_generation |
 | GET | /v1/audit | after |
 | GET | /v1/measurements | generation |
+| GET | /v1/sample-sheets | 按 sheet_id 读单张，或按 limit 列最近备样单 |
+| POST | /v1/sample-sheet | 固定到一版完整报价，逐户列出领样纸型与开裁建议 |
+| POST | /v1/sample-sheet/sign | sheet_id 与幂等键，签回一张备样单 |
 
 变更请求需指定 Idempotency-Key。同账号使用相同键重放内容会读回原结果。换内容须换键。
 输入错误、未授权、版本冲突分别返回 400、401/403、409。错误响应带 error 和 message。

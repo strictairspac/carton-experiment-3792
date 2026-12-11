@@ -44,3 +44,7 @@ COMMANDS = {
 }
 VIEWER_COMMANDS = ("store_impression",)
 PUBLISHER_COMMANDS = ("accept_quote_receipt", "halt_experiment")
+
+# Sample-sheet defaults: the showroom batch of 96 households, each asking for 100 EB boxes.
+FOCUS_PAPER = "CT-50"
+SAMPLE_REQUEST = {"board": "eb", "boxes": 100, "surface": "showroom"}

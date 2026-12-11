@@ -73,6 +73,24 @@ class HttpTests(CatalogCase):
         status, _, _ = self.request("GET", "/v1/audit?after=1&after=2", PUBLISH_TOKEN)
         self.assertEqual(status, 400)
 
+    def test_sample_sheet_preview_sign_and_read(self):
+        status, _, sheet = self.request("POST", "/v1/sample-sheet", EDIT_TOKEN, {})
+        self.assertEqual(status, 200)
+        self.assertEqual((sheet["household_count"], sheet["focus_count"]), (96, 56))
+        body = {"sheet_id": sheet["sheet_id"]}
+        status, _, signed = self.request("POST", "/v1/sample-sheet/sign", EDIT_TOKEN, body,
+                                          {"Idempotency-Key": "handover"})
+        self.assertEqual((status, signed["recorded"], signed["signed_by"]), (200, True, "http-editor"))
+        status, _, replay = self.request("POST", "/v1/sample-sheet/sign", EDIT_TOKEN, body,
+                                          {"Idempotency-Key": "handover"})
+        self.assertEqual((status, replay), (200, signed))
+        status, _, second = self.request("POST", "/v1/sample-sheet/sign", PUBLISH_TOKEN, body,
+                                          {"Idempotency-Key": "other-shift"})
+        self.assertEqual((status, second["recorded"], second["signed_by"]), (200, False, "http-editor"))
+        status, _, stored = self.request("GET", f"/v1/sample-sheets?sheet_id={sheet['sheet_id']}", VIEW_TOKEN)
+        self.assertEqual((status, stored["tally"]), (200, {"CT-50": 56, "CT-86": 40}))
+        self.assertEqual(self.request("POST", "/v1/sample-sheet", VIEW_TOKEN, {})[0], 403)
+
 
 class CliTests(CatalogCase):
     def run_cli(self, *args, input_json=None):
